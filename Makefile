@@ -24,6 +24,6 @@ raylib_api.xml:
 	wget "https://raw.githubusercontent.com/raysan5/raylib/`cat VERSION`/parser/output/raylib_api.xml"
 
 clean:
-	rm raylib-guile.c libraylib-guile.so raylib.scm -f
+	rm -f raylib-guile.c libraylib-guile.so raylib.scm
 
 .PHONY: clean all install

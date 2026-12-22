@@ -60,7 +60,7 @@ Apply `raylib-guile.overlays.default` to `nixpkgs`. This provides `pkgs.raylib-g
   };
 
   outputs = { self, nixpkgs, flake-utils, nixgl, raylib-guile }:
-    flake-utils.lib.eachDefaultSystem (system:
+    flake-utils.lib.eachSystem [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ] (system:
       let
         overlays = [ raylib-guile.overlays.default ]
           ++ (if system == "x86_64-linux" then [ nixgl.overlay ] else [ ]);
