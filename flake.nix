@@ -18,7 +18,7 @@
       mkRaylibGuile = pkgs: pkgs.callPackage ./default.nix { };
 
       gcOverlay = final: prev:
-        if prev.stdenv.isDarwin then {
+        if prev.stdenv.hostPlatform.isDarwin then {
           boehmgc = prev.boehmgc.overrideAttrs (oldAttrs: {
             configureFlags = (oldAttrs.configureFlags or [ ]) ++ [ "--enable-large-config" ];
             NIX_CFLAGS_COMPILE = (oldAttrs.NIX_CFLAGS_COMPILE or "") + " -DLARGE_CONFIG";

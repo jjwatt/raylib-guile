@@ -21,7 +21,7 @@ raylib.scm raylib-guile.c: raylib_api.xml generate-bindings.scm
 	guile ./generate-bindings.scm $<
 
 raylib_api.xml:
-	wget "https://raw.githubusercontent.com/raysan5/raylib/`cat VERSION`/parser/output/raylib_api.xml"
+	wget "https://raw.githubusercontent.com/raysan5/raylib/`cat VERSION`/tools/rlparser/output/raylib_api.xml"
 
 clean:
 	rm -f raylib-guile.c libraylib-guile.so raylib.scm
