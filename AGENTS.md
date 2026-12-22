@@ -4,7 +4,7 @@ Context and working guidelines for coding agents contributing to `raylib-guile`.
 
 ## Project Overview
 
-`raylib-guile` provides GNU Guile 3.0 bindings for **raylib 6.0**. It is a fork of `petelliott/raylib-guile` maintained for raylib 6.0 with Nix flake packaging and macOS/Linux support.
+`raylib-guile` provides GNU Guile 3.0 bindings for **raylib 6.2**. It is a fork of `petelliott/raylib-guile` maintained for raylib 6.2 with Nix flake packaging and macOS/Linux support.
 
 Instead of hand-writing wrappers, `generate-bindings.scm` parses raylib's XML API description (`raylib_api.xml`) and generates:
 1. `raylib-guile.c` — C extension using `<libguile.h>` and `<raylib.h>`, compiled into `libraylib-guile.so`.
@@ -13,8 +13,8 @@ Instead of hand-writing wrappers, `generate-bindings.scm` parses raylib's XML AP
 ## Repository Layout
 
 - `generate-bindings.scm` — Guile script that parses `raylib_api.xml` and emits `raylib-guile.c` and `raylib.scm`. **Edit this file, never the generated outputs.**
-- `raylib_api.xml` — Raylib 6.0 API XML. Listed in `.gitignore` (from upstream) but **intentionally force-tracked in git** so offline/sandboxed Nix builds work without network access.
-- `VERSION` — Target raylib version (`6.0`). Read by `default.nix` for the derivation version and by `Makefile` if downloading `raylib_api.xml`.
+- `raylib_api.xml` — Raylib 6.2 API XML. Listed in `.gitignore` (from upstream) but **intentionally force-tracked in git** so offline/sandboxed Nix builds work without network access.
+- `VERSION` — Target raylib version (`6.2`). Read by `default.nix` for the derivation version and by `Makefile` if downloading `raylib_api.xml`.
 - `Makefile` — Builds `raylib.scm`, `raylib-guile.c`, and `libraylib-guile.so`; installs into `GUILE_EXTENSIONDIR` and `GUILE_SITEDIR`.
 - `default.nix` — Nix derivation for `raylib-guile` (also applies the Darwin `boehmgc` overlay when evaluated standalone).
 - `flake.nix` / `flake.lock` — Multiplatform flake exporting `packages.default`, `packages.raylib-guile`, `devShells.default`, and `overlays.default`.

@@ -1,12 +1,12 @@
 # raylib-guile
 
-GNU Guile 3.0 bindings for [raylib](https://github.com/raysan5/raylib) 6.0.
+GNU Guile 3.0 bindings for [raylib](https://github.com/raysan5/raylib) 6.2.
 
-This repository is a fork of [petelliott/raylib-guile](https://github.com/petelliott/raylib-guile), updated for **raylib 6.0** with Nix flake packaging, improved pointer/`NULL` safety, and macOS/Linux support.
+This repository is a fork of [petelliott/raylib-guile](https://github.com/petelliott/raylib-guile), updated for **raylib 6.2** with Nix flake packaging, improved pointer/`NULL` safety, and macOS/Linux support.
 
 ## What's Changed in This Fork
 
-- **raylib 6.0 support**: Updated `VERSION` and checked-in `raylib_api.xml` for raylib 6.0, plus typedef alias resolution for pointer types and `ModelAnimPose` in `generate-bindings.scm`.
+- **raylib 6.2 support**: Updated `VERSION` and checked-in `raylib_api.xml` for raylib 6.2, plus typedef alias resolution for pointer types and `ModelAnimPose` in `generate-bindings.scm`.
 - **Safer C/Guile conversions**:
   - `NULL` C strings and pointers return `#f` in Scheme instead of crashing with `SIGSEGV`.
   - `#f` in Scheme maps to `NULL` for string and pointer parameters.
@@ -21,7 +21,7 @@ This repository is a fork of [petelliott/raylib-guile](https://github.com/petell
 
 ### Development shell
 
-Enter the dev shell with Guile 3.0, raylib 6.0, and `raylib-guile` ready to use:
+Enter the dev shell with Guile 3.0, raylib 6.2, and `raylib-guile` ready to use:
 
 ```sh
 nix develop
@@ -103,7 +103,7 @@ For a working consumer repository using this setup, see [jjwatt/play-guile](http
 ### Prerequisites
 
 - GNU Guile 3.0 or later
-- raylib 6.0 built as a shared library (matching `raylib_api.xml`)
+- raylib 6.2 built as a shared library (matching `raylib_api.xml`)
 - `pkg-config` and a C compiler (`gcc` or `clang`)
 
 > **macOS without Nix:** Make sure your Guile's `bdw-gc` (`boehmgc`) is built with `--enable-large-config` (`-DLARGE_CONFIG`); otherwise initializing a raylib window on macOS can abort with Boehm GC's `Too many root sets` error.
@@ -129,7 +129,7 @@ GUILE_LOAD_PATH="$PWD" GUILE_EXTENSIONS_PATH="$PWD" guile examples/core/core-bas
 
 ### Updating the raylib API version
 
-`raylib-guile` generates `raylib-guile.c` and `raylib.scm` from `raylib_api.xml` using `generate-bindings.scm`. The XML for raylib 6.0 is checked into this repository so offline/Nix builds work reliably.
+`raylib-guile` generates `raylib-guile.c` and `raylib.scm` from `raylib_api.xml` using `generate-bindings.scm`. The XML for raylib 6.2 is checked into this repository so offline/Nix builds work reliably.
 
 To target a different raylib version:
 1. Update `VERSION` to the desired git ref (branch, tag, or commit) in `raysan5/raylib`.
