@@ -32,7 +32,11 @@
         raylib-guile = mkRaylibGuile final;
       };
     in
-    flake-utils.lib.eachDefaultSystem (
+    flake-utils.lib.eachSystem [
+      "aarch64-darwin"
+      "x86_64-linux"
+      "aarch64-linux"
+    ] (
       system:
       let
         overlays = [ gcOverlay ]
@@ -70,8 +74,8 @@
             raylib-guile
           ];
           shellHook = ''
-            export GUILE_LOAD_PATH="$PWD:$GUILE_LOAD_PATH"
-            export GUILE_EXTENSIONS_PATH="$PWD:$GUILE_EXTENSIONS_PATH"
+            export GUILE_LOAD_PATH="$PWD:${raylib-guile}/share/guile/site/3.0:$GUILE_LOAD_PATH"
+            export GUILE_EXTENSIONS_PATH="$PWD:${raylib-guile}/lib/guile/3.0/extensions:$GUILE_EXTENSIONS_PATH"
           '';
         };
       }

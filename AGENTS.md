@@ -76,7 +76,7 @@ Note: Do not commit generated build artifacts (`raylib-guile.c`, `raylib.scm`, `
 2. **Linux (`x86_64-linux`) OpenGL via `nixGL`**:
    - On non-NixOS `x86_64-linux`, Nix-built OpenGL apps cannot find host GPU drivers without `nixGL`.
    - `flake.nix` wraps `guile` on `x86_64-linux`: if `/etc/NIXOS` exists, it runs `guile` directly; otherwise it invokes `nixGLMesa`.
-   - Note: Because `writeShellScriptBin` replaces `pkgs.guile_3_0` in `buildInputs` on `x86_64-linux`, Guile's Nix setup hook does not run automatically there unless `GUILE_LOAD_PATH` / `GUILE_EXTENSIONS_PATH` explicitly include `${raylib-guile}/share/guile/site/3.0` and `${raylib-guile}/lib/guile/3.0/extensions` (or `pkgs.guile_3_0` is handled appropriately).
+   - Because `writeShellScriptBin` replaces `pkgs.guile_3_0` in `buildInputs` on `x86_64-linux`, Guile's Nix setup hook does not run automatically there; `shellHook` explicitly adds `${raylib-guile}/share/guile/site/3.0` and `${raylib-guile}/lib/guile/3.0/extensions` to `GUILE_LOAD_PATH` and `GUILE_EXTENSIONS_PATH`.
 3. **Makefile & Linking**:
    - Use `$(CC)` (not hardcoded `gcc`) and `pkg-config --cflags/--libs` for both `guile-3.0` and `raylib` so linking succeeds on macOS arm64 and inside Nix stdenv.
    - Keep `rm -f` flag before filenames (`rm -f ...`, not `rm ... -f`) for BSD/macOS `rm` compatibility.
